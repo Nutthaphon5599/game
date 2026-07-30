@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="lo">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#2c1709" />
+  <meta name="description" content="ປະລອງຕຳຕູບປ່າກ້ວຍ - ເກມຕຳສົ້ມຕຳສຳລັບຫຼິ້ນລະຫວ່າງລໍຖ້າອາຫານ" />
+  <title>ປະລອງຕຳຕູບປ່າກ້ວຍ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="chili">🌶️</span><div><h1>ປະລອງຕຳຕູບປ່າກ້ວຍ</h1><p>Somtam Master</p></div></div>
+      <div class="wallet"><span>🌶️ <b id="xp">125</b></span><span>🪙 <b id="coins">3,450</b></span></div>
+    </header>
+
+    <main id="screen-home" class="screen active">
+      <section class="hero-card">
+        <img src="assets/game-concept.png" alt="ຕົວຢ່າງໜ້າຕາເກມ" />
+        <div class="hero-overlay">
+          <h2>ແຂ່ງຕຳສົ້ມຕຳ 2–5 ຄົນ</h2>
+          <p>ເລືອກວັດຖຸດິບໃຫ້ຖືກ • ຕຳໃຫ້ໄວ • ຄວ້າອັນດັບ 1</p>
+        </div>
+      </section>
+
+      <section class="characters" aria-label="characters">
+        <button class="character selected" data-name="ຕຳເກັ່ງ"><span>🧑🏻‍🍳</span><b>ຕຳເກັ່ງ</b><small>ເຊບ</small></button>
+        <button class="character" data-name="ຂາແຊບ"><span>😎</span><b>ຂາແຊບ</b><small>ຜູ້ຈັດການ</small></button>
+        <button class="character" data-name="ສາຍເຜັດ"><span>👩🏻</span><b>ສາຍເຜັດ</b><small>ແມ່ຄົວ</small></button>
+        <button class="character" data-name="ຕຳຈິງໃຈ"><span>👧🏻</span><b>ຕຳຈິງໃຈ</b><small>ພະນັກງານ</small></button>
+        <button class="character" data-name="ນ້ອງຕຳ"><span>👨🏽‍🌾</span><b>ນ້ອງຕຳ</b><small>ວັດຖຸດິບ</small></button>
+      </section>
+
+      <section class="home-actions">
+        <button class="primary big" id="quickPlay">▶ ເລີ່ມເກມ</button>
+        <button class="secondary" id="createRoom">👥 ສ້າງຫ້ອງ</button>
+        <button class="secondary" id="showMenu">📖 ເບິ່ງເມນູ</button>
+      </section>
+      <p class="notice">GitHub Pages ຮຸ່ນນີ້ຫຼິ້ນໄດ້ແບບຄົນດຽວ/ສົ່ງເຄື່ອງຕໍ່ກັນ. Multiplayer real-time ຕ້ອງເຊື່ອມ Supabase ຫຼື Firebase.</p>
+    </main>
+
+    <main id="screen-room" class="screen">
+      <section class="panel room-panel">
+        <button class="back" data-back>←</button>
+        <h2>ຫ້ອງເກມ</h2>
+        <div class="room-code"><small>Room Code</small><strong id="roomCode">4582</strong><button id="copyCode">📋</button></div>
+        <p>ໃຫ້ໝູ່ໃສ່ລະຫັດນີ້ (ຕົວຢ່າງ UI)</p>
+        <div id="players" class="players"></div>
+        <button class="primary big" id="roomStart">ເລີ່ມເກມ 5/5 ພ້ອມ</button>
+      </section>
+    </main>
+
+    <main id="screen-menu" class="screen">
+      <section class="panel">
+        <button class="back" data-back>←</button>
+        <h2>📖 ເມນູໃນເກມ</h2>
+        <div id="recipeList" class="recipe-list"></div>
+      </section>
+    </main>
+
+    <main id="screen-select" class="screen">
+      <section class="game-head">
+        <span>ຮອບທີ <b id="round">1</b></span>
+        <span class="timer" id="timer">30</span>
+        <span>ຄະແນນ <b id="score">0</b></span>
+      </section>
+      <section class="panel recipe-card">
+        <h2 id="dishName">ຕຳທະເລ</h2>
+        <p>ເລືອກວັດຖຸດິບໃຫ້ຄົບ • ຖືກ +10 • ຜິດ -5</p>
+        <div id="needed" class="needed"></div>
+      </section>
+      <section id="ingredientGrid" class="ingredient-grid"></section>
+      <button class="primary big sticky" id="finishSelect">ຕຳເລີຍ!</button>
+    </main>
+
+    <main id="screen-pound" class="screen">
+      <section class="panel pound-panel">
+        <div class="game-head"><span>ຕຳໃຫ້ໄວ!</span><span class="timer" id="poundTimer">5</span><span><b id="tapCount">0</b> ຄັ້ງ</span></div>
+        <button id="mortar" class="mortar" aria-label="tap mortar">🥣<span>🥢</span></button>
+        <h2>ແຕະໜ້າຈໍໃຫ້ໄວ!</h2>
+        <div class="bonus-row"><span>20 = +10</span><span>40 = +20</span><span>60 = +30</span><span>80 = +40</span><span>100 = +50</span></div>
+      </section>
+    </main>
+
+    <main id="screen-serve" class="screen">
+      <section class="panel serve-panel">
+        <h2>ເສີບໃຫ້ໄວທີ່ສຸດ!</h2>
+        <div class="runner" id="runner">🏃🏻‍♂️🍽️</div>
+        <div class="track"><div id="progress"></div></div>
+        <p>ໂຕະ 3 ກຳລັງລໍຖ້າ...</p>
+      </section>
+    </main>
+
+    <main id="screen-result" class="screen">
+      <section class="panel result-panel">
+        <div class="crown">🏆</div>
+        <h2>ຈົບຮອບ!</h2>
+        <h3 id="winnerName">ຕຳເກັ່ງ</h3>
+        <div class="final-score"><span>ຄະແນນລວມ</span><strong id="finalScore">0</strong></div>
+        <div class="stats" id="stats"></div>
+        <button class="primary big" id="playAgain">ຫຼິ້ນອີກຄັ້ງ</button>
+        <button class="secondary" id="goHome">ກັບໜ້າຫຼັກ</button>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
